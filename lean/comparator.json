@@ -1,0 +1,30 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HeatKernelQI.Paper.thm_point",
+    "HeatKernelQI.Paper.thm_sup",
+    "HeatKernelQI.Paper.not_heatKernelEquivLarge_of_sup_ratio",
+    "HeatKernelQI.Paper.lem_poin_radial",
+    "HeatKernelQI.Paper.lem_sym",
+    "HeatKernelQI.Paper.lem_block",
+    "HeatKernelQI.Paper.lem_rate",
+    "HeatKernelQI.Paper.lem_small",
+    "HeatKernelQI.Paper.prop_decay",
+    "HeatKernelQI.Paper.prop_graphs",
+    "HeatKernelQI.Paper.lem_mass",
+    "HeatKernelQI.Paper.lem_fast",
+    "HeatKernelQI.Paper.lem_slow",
+    "HeatKernelQI.Paper.lem_kill",
+    "HeatKernelQI.Paper.prop_limit",
+    "HeatKernelQI.Paper.prop_tree",
+    "HeatKernelQI.Paper.lem_tc",
+    "HeatKernelQI.Paper.srw_spectral_comparison"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
