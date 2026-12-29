@@ -1,0 +1,556 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Saloff-Coste's (2004) Heat Kernel Question Answered: Long-Time Decay Is Not a Quasi-Isometry Invariant},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H^2}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cE}{\mathcal E}
+
+\title[Heat kernel decay is not a quasi-isometry invariant]{Saloff-Coste's (2004) Heat Kernel Question Answered: Long-Time Decay Is Not a Quasi-Isometry Invariant}
+\author{Dave Goel}
+\subjclass[2020]{Primary 58J35; Secondary 35K08, 58J65, 05C81}
+\keywords{heat kernel, long-time decay, quasi-isometry, bounded geometry, Brownian motion, random walks, mixing times}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25755727}{December 29, 2026, 13:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/DXMWV.GVJQD}{mathpreprints.org/DXMWV.GVJQD}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Saloff-Coste asked in 2004 whether, among complete Riemannian manifolds of bounded geometry, the long-time decay of the heat kernel on the diagonal is invariant under quasi-isometry, either at a fixed point or for the supremum over all points. For regular covers of closed manifolds this is a theorem of Pittet and Saloff-Coste. We show that both answers are negative in general. For any two exponents $a$ and $b$ larger than $3/2$ we construct a surface with two complete metrics of bounded geometry, each bounded by a constant times the other, whose heat kernels at every point of the diagonal decay like $t^{-a+o(1)}$ and like $t^{-b+o(1)}$. We also construct two such metrics for which the suprema of the heat kernels are not equivalent, even after a constant change of time. The second construction develops an idea of Hermon on mixing times of finite graphs. On graphs, the decay at a fixed vertex can change already between two weights on the edges of one tree that take only the values $1$ and $1+\varepsilon$, with $\varepsilon>0$ as small as we like.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/DXMWV.GVJQD}{mathpreprints.org/DXMWV.GVJQD} and \href{https://github.com/david44hello/paper_heat_kernel_decay_quasi_isometry/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 13:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25755727}{doi:10.5281/zenodo.25755727} (latest \href{https://doi.org/10.5281/zenodo.25755726}{25755726}) \textperiodcentered{} \href{https://github.com/david44hello/paper_heat_kernel_decay_quasi_isometry/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_heat_kernel_decay_quasi_isometry/tree/main/lean}}
+\setcounter{footnote}{2}
+
+
+\section{Introduction}
+
+Let $M$ be a complete Riemannian manifold with heat kernel $p(t,x,y)$, the minimal fundamental solution of $\partial_t u=\Delta u$. Put
+\[
+\varphi_M(x,t)=p(t,x,x),\qquad \varphi_M(t)=\sup_{x\in M}p(t,x,x).
+\]
+For two functions we write $\varphi\approx\psi$ if there are constants $0<c\le1\le C$ with $c\,\varphi(Ct)\le\psi(t)\le C\varphi(ct)$ for all $t\ge1$. Saloff-Coste \cite[Sections 2.1 and 3.1]{SC} considers the class of manifolds with Ricci curvature bounded below and volume of unit balls bounded below, together with graphs of bounded degree. This class is called $\mathbf{BG}$ there. The survey asks the following.
+
+\medskip
+\noindent\textbf{Question 3 of \cite{SC}.} \emph{In $\mathbf{BG}$, is the $\approx$-equivalence class of the functions $\varphi_M(x,\cdot)$, $x\in M$, a quasi-isometric invariant? Is the $\approx$-equivalence class of the function $\varphi_M$ a quasi-isometric invariant?}
+
+\medskip
+Question 4 of \cite{SC} asks for the uniform version, with the same constants $c,C$ for all points. For regular covers of closed manifolds, and for Cayley graphs, the answer is positive by a theorem of Pittet and Saloff-Coste \cite{PSC}, see \cite[Theorem 3.1]{SC}. We show that all answers are negative in general. If $g_1,g_2$ are two metrics on one surface, we write $p_1,p_2$ for their heat kernels.
+
+\begin{theorem}\label{thm:point}
+Let $a,b>3/2$. There are a connected surface $M$ and two complete metrics $g_1,g_2$ on $M$ with bounded curvature and positive injectivity radius, with $C^{-1}g_1\le g_2\le Cg_1$ for a constant $C$, such that for every $x\in M$
+\[
+\lim_{t\to\infty}\frac{\log p_{1}(t,x,x)}{\log t}=-a,\qquad
+\lim_{t\to\infty}\frac{\log p_{2}(t,x,x)}{\log t}=-b .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:sup}
+There are a connected surface $M$ and two complete metrics $g_1,g_2$ on $M$ with bounded curvature and positive injectivity radius, with $C^{-1}g_1\le g_2\le Cg_1$ for a constant $C$, such that the functions $\Phi_j(t)=\sup_{x\in M}p_j(t,x,x)$, $j=1,2$, satisfy the following. For every integer $i\ge1$ there is $t\ge i$ with
+\[
+\Phi_2(t)\ \ge\ i\,\Phi_1(t/i).
+\]
+\end{theorem}
+
+Complete surfaces with bounded curvature and positive injectivity radius belong to $\mathbf{BG}$. In both theorems the identity map is a quasi-isometry. Since $\Phi_1$ is nonincreasing, Theorem \ref{thm:sup} excludes $\Phi_1\approx\Phi_2$. In \cite[Definition 1.2]{SC} the bounds are required only for large $t$. This weaker relation is excluded too, since $t\ge i$ in Theorem \ref{thm:sup}. Theorem \ref{thm:point} with $a\ne b$ answers the first half of Question 3, and with it Question 4. Theorem \ref{thm:sup} answers the second half. In Section \ref{sec:tree} we give a short example for the first half in which both spaces are graphs. It consists of one tree with two weights on its edges, both with values in $\{1,1+\varepsilon\}$, where $\varepsilon>0$ is as small as we like.
+
+Some positive results show where the limits are. A uniform bound $\varphi_M(t)\le Ct^{-\nu}$ for $t\ge1$ is stable under quasi-isometry for spaces of bounded geometry, because it is equivalent to a Nash inequality for large scales, see Coulhon \cite{Co}. In particular the supremum of the admissible exponents $\nu$ is the same for two quasi-isometric spaces. Theorem \ref{thm:sup} is about the finer behavior of the suprema. The difference between them appears along a sequence of times, and we give no rate. The surfaces that we construct have infinite topology, and they are far from the symmetric case of regular covers and Cayley graphs, where the answer is positive.
+
+Theorem \ref{thm:sup} builds on an idea of Hermon \cite{He}, who showed that the time in which a random walk on a finite graph forgets its starting point can change by an unbounded factor when some edges are replaced by paths of length two. Our result carries this idea from finite graphs to curved surfaces, where the suprema of two comparable heat kernels differ by an unbounded factor along a sequence of times. Specifically, \cite[Theorem 1]{He} concerns the uniform mixing time of finite graphs of bounded degree, while Theorem \ref{thm:sup} concerns the heat kernels of two metrics on one infinite surface. By \cite[Remark 1.4]{He} the example there works for bounded changes of the weights too. In one of the two graphs the walk has to pass many regions, called islands, one after the other, while in the other graph it can leave each of them directly for a large set. The construction uses ideas from an earlier example of Kozma \cite{Ko}, where the walk leaves each island directly for a uniform random state. We take the chain of islands from \cite{He}. The new points of this paper are explicit graphs with a short direct proof (Proposition \ref{prop:graphs}), the passage from graphs to surfaces (Proposition \ref{prop:limit}), and the construction that joins infinitely many examples on one surface (Section \ref{sec:join}). We do not prove Hermon's theorem again, and in one direction \cite{He} goes farther than we do. The graphs there have bounded degree, and the mixing time changes by a factor of order $\log\log n$, where $n$ is the number of vertices, which is optimal for such graphs. The degrees of our graphs are not bounded. This plays no role for the surfaces, because each graph is fixed before the areas grow. Theorem \ref{thm:point} does not use islands. It rests on the fact that hitting probabilities are sensitive to bounded changes of the metric. This fact is behind the instability of the Liouville property found by Lyons \cite{Ly}, see also Benjamini \cite{Be}, and behind the sensitivity of mixing times \cite{DP,He}.
+
+\section*{Idea of the proof}
+\paragraph{A fixed point.} The surface of Theorem \ref{thm:point} is a ray of compact pieces. At each piece a Brownian path can escape to infinity through a hyperbolic funnel. At sparse places $k$ a long cylinder with a closed end is attached, a \emph{trap}, of length $\Lambda^k$ with a constant $\Lambda>1$. The main part of the return probability at a long time $t$ comes from paths that spend this time in a trap of length at least about $\sqrt t$, so at a place $k$ near $\log t/(2\log\Lambda)$. Such a path has to reach the trap and to come back, and each of the two ways has a probability $e^{-Ak+O(\sqrt k)}$, where the rate $A$ depends on the metric of the pieces. A stay of length $t$ in a long cylinder contributes a factor of order $t^{-3/2}$. Together this gives the exponent $\frac32+A/\log\Lambda$ (Proposition \ref{prop:decay}). Two metrics with different rates $A$ give the exponents $a$ and $b$.
+
+\paragraph{The supremum, on finite graphs.} Such traps say nothing about the supremum, because the kernel is always large at a point deep inside of a long trap. For Theorem \ref{thm:sup} we first construct finite graphs whose return probabilities, maximized over all vertices, come within a fixed factor of their limit at very different times for two comparable weights. The graph has $n$ islands of very different size and one large state. The walk spends a time of the same order in each island. With the first weight it goes from the end of an island directly to the large state, up to a small probability. With the second weight it goes to the next larger island instead, so a walk that starts in the smallest island visits all $n$ of them before it reaches the large state, with probability close to one (Lemmas \ref{lem:fast} and \ref{lem:slow}).
+
+\paragraph{From graphs to surfaces.} We replace each vertex by a closed hyperbolic surface of large area with a spectral gap, and each edge by a tube whose length stands for the weight. Brownian motion is spread out over a vertex surface long before it finds a tube. So at times proportional to the area it follows the walk on the graph (Proposition \ref{prop:limit}). At one vertex the surface continues to the later examples, and there the walk is killed at a fixed rate. This changes little if the vertex is chosen well (Lemma \ref{lem:kill}). The earlier examples are attached at a vertex too. They do not disturb the picture, because they are fixed before the new area is chosen (Remark \ref{rem:empty}). At much earlier times a vertex surface looks like the hyperbolic plane, where the heat kernel decays exponentially. Hence a sequence of such examples can be joined on one surface, and each becomes visible at its own time.
+
+\paragraph{A tree.} In Section \ref{sec:tree} we take the tree of the free group on $x$ and $y$. One of the two weights is larger on the $x$-edges, the other one on the $y$-edges. Long paths are attached at words with more letters $x$ than $y$. They hold the walk for a long time, and the return through them is more likely, by an exponential factor, when the $x$-edges have the larger weight.
+
+\subsection*{Conventions}
+
+Brownian motion $X$ has generator $\Delta$. We write $T_A$ for the hitting time of a closed set $A$. Constants $c,C>0$ may change from line to line. All circles along which we glue have length $2\pi$ and a neighborhood isometric to a product, so all metrics are smooth. We use the following standard facts for complete surfaces with bounded curvature and positive injectivity radius, with constants that depend only on the bounds. The kernel satisfies $p(t,x,y)\le C$ for $t\ge\frac12$. The elliptic and the parabolic Harnack inequalities hold on balls of radius one. The function $t\mapsto p(t,x,x)$ is nonincreasing, and so is $t\mapsto\langle u,e^{t\Delta}u\rangle$ for $u\in L^2$.
+
+\section{The manifold for Theorem \ref{thm:point}}
+
+\subsection{Pieces}
+\textbf{Funnel.} Let $E=[0,\infty)\times S^1$ with the metric $ds^2+f(s)^2d\theta^2$, where $f=1$ on $[0,1]$, $f'\ge0$, and $f(s)=c_Ee^{s}$ for $s\ge3$ with a suitable constant $c_E>0$.
+
+\textbf{Two pieces with a funnel.} Let $P$ be a sphere with three holes with boundary circles $\partial_-,\partial_+,\partial_e$ and with a metric that is a product $S^1\times[0,2]$ near each of them. For $\ell\ge0$ let $P_\ell$ be $P$ with a cylinder $S^1\times[0,\ell]$ inserted at $\partial_e$. All $P_\ell$ are diffeomorphic by maps that are isometric near the boundary. Put $P^{(2)}=P_0$ and $P^{(1)}=P_\ell$ with a number $\ell$ chosen in Section \ref{sec:choice}, and attach a funnel $E$ along $\partial_e$ in each case.
+
+\textbf{Piece with a funnel and a trap.} Let $Q$ be a sphere with four holes, with boundary circles $\partial_-,\partial_+,\partial_e,\partial_\tau$ and a metric that is a product as above near them. Attach a funnel along $\partial_e$, and along $\partial_\tau$ a \emph{trap} $\mathcal T_L$. This is the disc with the rotationally symmetric metric $ds^2+r(s)^2d\theta^2$, $0\le s\le L+2$, where $r=1$ on $[0,L]$ and $r$ is nonincreasing and closes up smoothly at $s=L+2$, in a way that does not depend on $L$. Here $s$ is the \emph{depth}.
+
+\textbf{The surface.} Let $\Lambda>1$ and $\theta\in[0,1]$. Let $S=\{i^2:i\ge2\}$. For $k\ge1$ the $k$th piece is of type $Q$ with the trap $\mathcal T_{L_k}$, $L_k=\Lambda^k$, if $k\in S$. If $i^2<k<(i+1)^2$ with $i\ge1$, it is $P^{(2)}$ when $k-i^2\le 2\theta i$, and $P^{(1)}$ otherwise. The first piece is $P^{(1)}$. We fix identifications of the boundary circles of $P$, $Q$, $E$, the traps and the disc $D$ below with $S^1$ once and for all, and we use them for all gluings. Glue $\partial_+$ of piece $k$ to $\partial_-$ of piece $k+1$, and close $\partial_-$ of the first piece by a fixed disc $D$. Call the result $M=M_\theta$. Write $C_k$ for $\partial_-$ of piece $k$, so $C_1=\partial D$. For different $\theta$ the surfaces $M_\theta$ are the same smooth surface, and their metrics differ only on compact pieces of two kinds. So they are bounded by constant multiples of each other. The curvature is bounded and the injectivity radius is positive.
+
+\subsection{Poincar\'e inequalities}
+Let $\mathcal N_0$ be $M$ without the interiors of all traps, and for $L\ge1$ let $\mathcal N_L$ be $\mathcal N_0$ together with all traps with $L_k\le L$.
+
+\begin{lemma}\label{lem:poin}
+There is $C$ such that for all $u\in C_c^\infty(M)$ and $L\ge1$
+\[
+\int_{\mathcal N_0}u^2\le C\int_{\mathcal N_0}|\nabla u|^2,\qquad \int_{\mathcal N_L}u^2\le CL^2\int_{\mathcal N_L}|\nabla u|^2 .
+\]
+Both inequalities also hold, with another $C$, when the parts of depth at most one of all traps are added to $\mathcal N_0$ and to $\mathcal N_L$.
+\end{lemma}
+\begin{proof}
+On $E'=\{s\ge3\}\subset E$ the field $\partial_s$ has divergence one. So
+\[
+\int_{E'}u^2+\oint_{\partial E'}u^2=-2\int_{E'}uu_s\le2\|u\|_{L^2(E')}\|\nabla u\|_{L^2(E')} .
+\]
+Hence $\int_{E'}u^2$ and $\oint_{\partial E'}u^2$ are at most $4\int_{E'}|\nabla u|^2$. For a compact piece $K$ and one of its boundary circles $\gamma$ we have
+\[
+\int_Ku^2+\oint_{\partial K}u^2\le C\Bigl(\oint_\gamma u^2+\int_K|\nabla u|^2\Bigr) .
+\]
+We apply this to the compact part of the funnel together with the piece $P^{(i)}$ or $Q$ at which it is attached, with $\gamma=\partial E'$. The disc $D$ is treated in the same way, with $\gamma=\partial D$, after the first piece. Summation over all pieces gives the first inequality. It also gives $\sum_{k\in S}\oint_{\partial\mathcal T_{L_k}}u^2\le C\int_{\mathcal N_0}|\nabla u|^2$. In a trap of length $\ell\ge1$ we have $u(s,\theta)^2\le2u(0,\theta)^2+2s\int_0^su_s^2$ for $s\le\ell$. Hence
+\[
+\int_{\mathcal T_\ell}u^2\le C\Bigl(\ell\oint_{\partial\mathcal T_\ell}u^2+\ell^2\int_{\mathcal T_\ell}|\nabla u|^2\Bigr),
+\]
+where the closed end is treated like a compact piece. Summation over the traps with $L_k\le L$ proves the second inequality. The last statement is the same with the parts of depth at most one as compact pieces.
+\end{proof}
+
+In particular $M$ is transient, since the first inequality, applied to compactly supported functions that are at least one on $D$, bounds the capacity of $D$ from below.
+
+\subsection{Hitting probabilities}
+For $j\ne k$ let $F(j,k)$ and $f(j,k)$ be the maximum and the minimum of $\PP_x(T_{C_k}<\infty)$ over $x\in C_j$. Let $f^\circ(j,k)$ be the minimum of the probability that $X$ hits $C_k$ before it reaches depth one in any trap. By the Harnack inequality in the product collars of $C_j$ there is a constant $H$ with $F(j,k)\le Hf(j,k)$, and the same holds for the maximum and the minimum that define $f^\circ$. If $C_k$ lies between $C_j$ and $C_l$, then the strong Markov property gives
+\begin{equation}\label{eq:mult}
+F(j,l)\le F(j,k)F(k,l),\quad f(j,l)\ge f(j,k)f(k,l),\quad f^\circ(j,l)\ge f^\circ(j,k)f^\circ(k,l).
+\end{equation}
+There are finitely many kinds of pieces up to the length of the trap, so there is $\eta>0$ with
+\begin{equation}\label{eq:eta}
+f^\circ(j,j\pm1)\ge\eta,\qquad F(j,j\pm1)\le1-\eta .
+\end{equation}
+Here $j\ge2$ for the index $j-1$. The second bound holds because, from any point of $C_j$, the path enters a funnel next to $C_j$ and stays there forever with probability at least $\eta$, before it hits another $C_k$.
+
+\begin{lemma}\label{lem:sym}
+There is $C$ with $C^{-1}F(1,k)\le F(k,1)\le CF(1,k)$ for all $k\ge2$.
+\end{lemma}
+\begin{proof}
+Let $G$ be the Green function. Let $C_j'$ be the circle at distance one from $C_j$ in the collar of piece $j$. For $z\in C_j$ and $y\in C_j'$ we have $C^{-1}\le G(z,y)\le C$ uniformly in $j$. For the upper bound let $B$ be the ball of radius $1/4$ around $y$. It lies in a collar, so by Lemma \ref{lem:poin} its capacity is bounded below. The integral of $G(z,\cdot)$ against the equilibrium measure of $B$ is at most one, and by the Harnack inequality $G(z,\cdot)$ is comparable to $G(z,y)$ on $B$. The lower bound is local. Let $x\in C_1$ and $y\in C_k'$. The circle $C_k$ separates them, so $G(x,y)=\EE_x[G(X_{T_{C_k}},y);T_{C_k}<\infty]$, which is comparable to $F(1,k)$. In the same way $C_1'$ separates $y$ from $x$, and $G(y,x)$ is comparable to $\PP_y(T_{C_1'}<\infty)$, which is comparable to $F(k,1)$ by the Harnack inequality and \eqref{eq:eta}. Now use $G(x,y)=G(y,x)$.
+\end{proof}
+
+For $i=1,2$ let $M^{(i)}$ be the two-sided infinite chain of pieces $P^{(i)}$ with their funnels, glued in the same way, and let $F_i(n),f_i(n)$ be the maximum and the minimum over $x\in C_0$ of the probability to hit $C_n$, $n\ge1$. Then $F_i(m+n)\le F_i(m)F_i(n)$ and $f_i(m+n)\ge f_i(m)f_i(n)$, and $F_i\le Hf_i$. By Fekete's lemma there is a number $A_i$ with
+\begin{equation}\label{eq:Ai}
+f_i(n)\le e^{-A_in}\le F_i(n)\le He^{-A_in}\qquad(n\ge1),
+\end{equation}
+and $0<A_i<\infty$ by \eqref{eq:eta}, which holds in $M^{(i)}$ too.
+
+\begin{lemma}\label{lem:block}
+There is $C$ such that, whenever the pieces $j,\dots,l-1$ of $M$ are all equal to $P^{(i)}$,
+\[
+C^{-1}e^{-A_i(l-j)}\le f^\circ(j,l)\le F(j,l)\le Ce^{-A_i(l-j)} .
+\]
+\end{lemma}
+\begin{proof}
+We may assume $l\ge j+2$. Let $U$ be the maximum over $x\in C_{j+1}$ of the probability to hit $C_l$ before $C_j$. It depends only on the part between $C_j$ and $C_l$, so it is the same in $M$ and in $M^{(i)}$. On one side, $f^\circ(j,l)\ge f^\circ(j,j+1)H^{-1}U\ge\eta H^{-1}U$, since there are no traps between $C_j$ and $C_l$. On the other side, a path from $C_j$ to $C_l$ makes some number $m\ge1$ of passages from $C_j$ to $C_{j+1}$, and after the last one it hits $C_l$ before $C_j$. By \eqref{eq:eta} this gives $F(j,l)\le\sum_{m\ge1}(1-\eta)^mU\le U/\eta$. The same two bounds hold in $M^{(i)}$, where \eqref{eq:Ai} applies. So $U$ is comparable to $e^{-A_i(l-j)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:rate}
+Let $A=(1-\theta)A_1+\theta A_2$. Each of $F(1,k)$, $F(k,1)$, $f^\circ(1,k)$ and $f^\circ(k,1)$ equals $\exp(-Ak+O(\sqrt k))$.
+\end{lemma}
+\begin{proof}
+The pieces $1,\dots,k-1$ split into $O(\sqrt k)$ blocks of equal pieces $P^{(i)}$ and $O(\sqrt k)$ single pieces of type $Q$. There are $\theta k+O(\sqrt k)$ pieces $P^{(2)}$ among them. For $F(1,k)$ and $f^\circ(1,k)$ the claim follows from \eqref{eq:mult}, \eqref{eq:eta} and Lemma \ref{lem:block}. For $F(k,1)$ use Lemma \ref{lem:sym}. For $f^\circ(k,1)$ use the reflected version of Lemma \ref{lem:block}. The proof is the same, and the rate of the reflected chain $M^{(i)}$ is again $A_i$, by the argument of Lemma \ref{lem:sym} in $M^{(i)}$.
+\end{proof}
+
+\subsection{Choice of the parameters}\label{sec:choice}
+\begin{lemma}\label{lem:small}
+$A_1=A_1(\ell)\to0$ as $\ell\to\infty$, while $A_2$ does not depend on $\ell$.
+\end{lemma}
+\begin{proof}
+Let $M^\infty$ be the two-sided chain of pieces $P$ in which each funnel is replaced by a half-infinite cylinder $S^1\times[0,\infty)$. It is recurrent. To see this, let $u_n$ be a function that is $(1-|j|/n)_+$ on the piece number $j$ up to a smooth transition near the circles, and that decreases linearly to zero along the first $n^2$ units of each attached cylinder. Its energy is at most $C(n\cdot n^{-2}+n\cdot n^{-2})\to0$, and $u_n\to1$ locally. So for given $N$ and $\varepsilon>0$, since $C_0$ is compact, there is $\ell$ such that Brownian motion on $M^\infty$, from any point of $C_0$, hits $C_N$ before it reaches depth $\ell$ in any of the cylinders, with probability at least $1-\varepsilon$. This event has the same probability in $M^{(1)}$. So $f_1(N)\ge1-\varepsilon$, and $A_1\le-\frac1N\log(1-\varepsilon)$ by \eqref{eq:Ai}.
+\end{proof}
+
+We may assume $a\le b$. Put $\Lambda=\exp\bigl(A_2/(b-\frac32)\bigr)$. By Lemma \ref{lem:small} we can fix $\ell$ with $A_1\le A_2\frac{a-3/2}{b-3/2}\le A_2$. Then there is $\theta_1\in[0,1]$ with $(1-\theta_1)A_1+\theta_1A_2=(a-\frac32)\log\Lambda$. Let $g_1$ be the metric of $M_{\theta_1}$ and $g_2$ the metric of $M_1$, so that $\theta_2=1$. Theorem \ref{thm:point} follows from the next proposition.
+
+\begin{proposition}\label{prop:decay}
+For every $x\in M_\theta$, $\displaystyle\lim_{t\to\infty}\frac{\log p(t,x,x)}{\log t}=-\frac32-\frac{A}{\log\Lambda}$, where $A=(1-\theta)A_1+\theta A_2$.
+\end{proposition}
+
+\section{Proof of Proposition \ref{prop:decay}}
+
+Let $q(t)=\int_D\int_Dp(t,x,y)\,dx\,dy=\langle\one_D,e^{t\Delta}\one_D\rangle$, which is nonincreasing. By the parabolic Harnack inequality, for every $x\in M$ there is $C_x$ with $C_x^{-1}q(t+C_x)\le p(t,x,x)\le C_xq(t-C_x)$ for large $t$. So it is enough to find the exponent of $q$. We write $\PP_D=\int_D\PP_x\,dx$.
+
+Let $k\in S$. An \emph{excursion} into the trap $\mathcal T_{L_k}$ begins when the path hits depth one in it for the first time, and it ends at the next visit of depth zero. The next excursion begins at the first visit of depth one after that, and so on. As long as the depth is at most $L_k$ it is a one-dimensional Brownian motion with generator $\partial_s^2$. Beyond that it has a nonpositive drift. By comparison with a Brownian motion on $[0,L_k+2]$ that is reflected at $L_k+2$, and by folding the half-line, the duration $\tau$ of an excursion satisfies
+\begin{equation}\label{eq:exc}
+\PP(\tau\ge v)\le Cv^{-1/2}\ (v\ge1),\qquad \PP(t\le\tau\le\tfrac32t)\ge ct^{-1/2}\ \text{ if $t\le L_k^2$ is large} .
+\end{equation}
+For the second bound we use paths whose depth stays in $(0,\sqrt t)$, where the trap is a cylinder. After rescaling such a path starts at the point $t^{-1/2}$ of the unit interval, and the probability that it leaves the interval at $0$ during the time interval $[1,\frac32]$ is at least a constant times the distance of the starting point from $0$.
+
+\subsection{Lower bound}
+Let $t$ be large and let $k$ be the smallest element of $S$ with $L_k\ge\sqrt t$. Consecutive elements of $S$ near $k$ differ by $O(\sqrt k)$, so
+\begin{equation}\label{eq:kt}
+k=\frac{\log t}{2\log\Lambda}+O(\sqrt{\log t}).
+\end{equation}
+Let $\mathcal N_0'$ be $\mathcal N_0$ together with the parts of the traps of depth less than one, let $X^0$ be Brownian motion killed when it leaves $\mathcal N_0'$, and let $h(y)$ be the probability that $X^0$ from $y$ hits $C_k$. Then $h$ is the equilibrium potential of $C_k$ in $\mathcal N_0'$, and its energy is bounded uniformly in $k$. By Lemma \ref{lem:poin}, $\|h\|_{L^2}\le C$ and the semigroup of $X^0$ has norm at most $e^{-ct}$ on $L^2(\mathcal N_0')$. Hence the integral over $x\in D$ of the probability that $X^0$ hits $C_k$ after time $t/8$ is at most $\langle\one_D,e^{-(t/8)L_0}h\rangle\le Ce^{-ct}$, where $-L_0$ is the generator of $X^0$. By Lemma \ref{lem:rate},
+\[
+\PP_D\bigl(X^0\text{ hits }C_k\text{ before time }t/8\bigr)\ge cf^\circ(1,k)-Ce^{-ct}\ge e^{-Ak-O(\sqrt k)} .
+\]
+From $C_k$ the path reaches depth one in $\mathcal T_{L_k}$ within a unit of time with probability at least $c$. The following excursion has a duration in $[t,\frac32t]$ with probability at least $ct^{-1/2}$. From $\partial\mathcal T_{L_k}$ the path then returns to $D$ within time $t/8$, without reaching depth one in a trap, with probability at least $e^{-Ak-O(\sqrt k)}$. To see this, argue as before with $h$ replaced by the equilibrium potential of $D$, after an initial unit of time in which the law of the path gets a bounded density. When it has reached $D$, it goes to a fixed smaller disc within a unit of time and then stays in $D$ for a unit of time, with probability at least $c$. This last unit of time begins between $t$ and $2t-1$ for large $t$. Therefore
+\[
+q(t)\ge\frac1t\int_t^{2t}q(s)\,ds=\frac1t\EE_D\int_t^{2t}\one_D(X_s)\,ds\ \ge\ \frac ct\,t^{-1/2}e^{-2Ak-O(\sqrt k)}=t^{-3/2-A/\log\Lambda-o(1)}
+\]
+by \eqref{eq:kt}.
+
+\subsection{Upper bound}
+Let $\zeta$ be the first time $s\ge t/2$ with $X_s\in D$. Since the expected total time in $D$ is bounded,
+\begin{equation}\label{eq:q}
+q(t)\le\frac2t\int_{t/2}^tq(s)\,ds\le\frac2t\EE_D\int_{t/2}^\infty\one_D(X_s)\,ds\le\frac Ct\,\PP_D(\zeta<\infty).
+\end{equation}
+Put $L=\sqrt t/\log t$. Call the traps with $L_k>L$ \emph{large}. Let $K$ be $M$ without the parts of depth more than one in the large traps. Up to time $\zeta$ the path spends some time $V$ in $K$ and some time $W$ outside of $K$, and $V+W=\zeta\ge t/2$.
+
+\textbf{Case 1: $\zeta<\infty$ and $V\ge t/4$.} Let $Y$ be the trace of $X$ on $K$, that is, $X$ with the time spent outside of $K$ removed. It is symmetric with respect to the Riemannian measure on $K$, and its Dirichlet form at $v$ is the infimum of $\int_M|\nabla u|^2$ over the extensions $u$ of $v$ in the extended Dirichlet space of $M$, see \cite[Section 5.2]{CF}. Since $M$ is transient, this space consists of the limits of functions in $C_c^\infty(M)$ in the energy norm, and these limits exist in $L^2_{\mathrm{loc}}$ too. The infimum is at least $\int_K|\nabla v|^2$. The set $K$ consists of $\mathcal N_L$ and the parts of depth at most one of the other traps, so Lemma \ref{lem:poin} holds for $K$, and it extends to such limits. Hence the form is at least $cL^{-2}\int_Kv^2$. So its semigroup $Q_\rho$, $\rho\ge0$, satisfies $\|Q_\rho\|\le e^{-c\rho/L^2}$. In this case $Y$ visits $D$ after its own time $t/4$. After such a visit it stays for a unit of time in the neighborhood $D'$ of $D$ of radius one with probability at least $c$. Hence the probability of this case is at most
+\[
+C\int_{t/4}^\infty\langle\one_D,Q_\rho\one_{D'}\rangle\,d\rho\le CL^2e^{-ct/L^2}\le Ct\,e^{-c\log^2t},
+\]
+which is smaller than any power of $t$.
+
+\textbf{Case 2: $\zeta<\infty$ and $W\ge t/4$.} The time outside of $K$ is covered by excursions into large traps. After each excursion the path escapes through the funnel of the same piece, before it hits depth one in a trap again, and never comes back to a trap or to $D$, with probability at least $\delta>0$. So the number $N$ of excursions before $\zeta$ satisfies $\PP(N>n)\le(1-\delta)^{n}$. We take $n=C'\log t$ with $C'$ so large that this is at most $t^{-A/\log\Lambda-2}$. If $N\le n$, then one of the excursions has a duration at least $t/(4n)$, and after it the path hits $D$. To enter a trap number $k$ from $D$, and to go from it to $D$, the path has to pass through $C_k$. For each $k$ the expected number of excursions into this trap, once it is reached, is at most $1/\delta$. By the strong Markov property and \eqref{eq:exc} the probability is at most
+\[
+\begin{aligned}
+\sum_{k\in S,\,L_k>L}CF(1,k)\cdot\frac1\delta\cdot C\Bigl(\frac{4n}t\Bigr)^{1/2}\cdot F(k,1)
+&\le C\Bigl(\frac{\log t}t\Bigr)^{1/2}\sum_{k\ge\log L/\log\Lambda}e^{-2Ak+O(\sqrt k)}\\
+&=t^{-1/2-A/\log\Lambda+o(1)} .
+\end{aligned}
+\]
+
+Together with \eqref{eq:q} we get $q(t)\le t^{-3/2-A/\log\Lambda+o(1)}$. This proves Proposition \ref{prop:decay} and Theorem \ref{thm:point}. \qed
+
+\begin{remark}
+In this example the suprema over $x$ are of order $t^{-1/2}$ for both metrics. The lower bound comes from points in the middle of the long cylinders. The upper bound holds on every noncompact complete surface with bounded curvature and positive injectivity radius. This is well known, see Barlow, Coulhon and Grigor'yan \cite[Section 1]{BCG}, and here is a short proof. Let $t\ge1$ and $f=p(t+1,x,\cdot)$, and let $m_j$, $j\ge0$, be the mean of $f$ over the ball of radius one around the point at distance $j$ from $x$ on a fixed geodesic ray from $x$. The balls of radius three around these points have bounded overlap. So $\sum_jm_j^2\le C\|f\|^2$, and $\sum_j(m_j-m_{j+1})^2\le C\|\nabla f\|^2$ by the Poincar\'e inequality on balls of radius three. Since $m_j\to0$, we get
+\[
+m_0^2\le\sum_{j\ge0}|m_j-m_{j+1}|\,(m_j+m_{j+1})\le C\,\|f\|\,\|\nabla f\| .
+\]
+The parabolic Harnack inequality gives $p(t,x,x)\le Cm_0$. By the spectral theorem $\|f\|^2\le p(t,x,x)$ and $\|\nabla f\|^2\le Ct^{-1}p(t,x,x)$. Together $p(t,x,x)^2\le Ct^{-1/2}p(t,x,x)$.
+\end{remark}
+
+\section{Graphs with a sensitive heat kernel}\label{sec:graphs}
+
+In this section graphs are finite and may have several edges between two vertices. For a graph with weights $w_e>0$ on the edges let $q_s(u,v)$ be the transition function of the continuous time walk that crosses each edge at the rate of its weight. It is symmetric with respect to the counting measure, and $q_s(u,u)$ is nonincreasing in $s$.
+
+\begin{proposition}\label{prop:graphs}
+There are a constant $C_0$, finite connected graphs $\Gamma_n$ with $N_n\to\infty$ vertices, two weights $w^{(1)},w^{(2)}$ on the edges of $\Gamma_n$ with values in $\{1,2\}$, and numbers $s_n>0$ with the following properties. Let $q^{(1)}$ and $q^{(2)}$ be the transition functions for the two weights, and let $u$ run over the vertices of $\Gamma_n$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $i\ge1$ and all large $n$, $\max_uq^{(1)}_s(u,u)\le C_0/N_n$ for $s\ge s_n/i$.
+\item $N_n\max_uq^{(2)}_{s_n}(u,u)\to\infty$.
+\item $s_n/N_n\to0$.
+\end{enumerate}
+\end{proposition}
+
+The degrees are not bounded in $n$. This is harmless, because in Section \ref{sec:slow} the graph is fixed before the surfaces become large. The idea is due to Hermon \cite{He}, see also Kozma \cite{Ko}. The graph contains regions of very different size, which we call islands, as in \cite{He}. For one of the weights the walk can leave each island directly to a large set. For the other one a walk that starts in the smallest island visits all of them, one after the other, with probability close to one. Hermon works with graphs of bounded degree, and there the construction is much harder. We adapt these islands and prove directly the estimates in continuous time that we need.
+
+\subsection{A walk on islands}
+Let $n\ge2$. For $1\le i\le n$ put
+\[
+k_i=n2^i,\qquad \theta_i=2^{n-i},\qquad t_*=k_i\theta_i=n2^n,\qquad A_n=1,\qquad A_{i-1}=n^2\cdot32^{k_i}A_i .
+\]
+The states are one large state $\omega$ and the states $(i;k,l)$ with $1\le i\le n$ and $0\le l\le k\le k_i$. The states with first entry $i$ form the $i$th \emph{island}, and $o_i=(i;0,0)$. Let $I$ be the union of the islands. The masses are
+\[
+\mu(i;k,l)=\theta_iA_i\tbinom kl16^k,\qquad \mu(\omega)=n\,\mu(I),\qquad N=\mu(I)+\mu(\omega)=(n+1)\mu(I) .
+\]
+For $k<k_i$ there are $A_i\binom kl16^k$ \emph{left} edges from $(i;k,l)$ to $(i;k+1,l+1)$ and as many \emph{right} edges to $(i;k+1,l)$. From an \emph{end} $(i;k_i,l)$ there are $2A_i\binom{k_i}l16^{k_i}$ edges to $\omega$ if $i=1$ or $l\le\frac7{12}k_i$, and to $o_{i-1}$ otherwise. In the first case we call the end \emph{good}, in the second case \emph{bad}. For the first weight all edges have weight $2$. For the second weight the right edges have weight $1$ and all other edges have weight $2$. Let $\hat Z$ be the walk that jumps from $z$ to $z'$ at the rate $\mu(z)^{-1}$ times the total weight of the edges between them. It is symmetric with respect to $\mu$. Let $\hat p_t(z,z')=\PP_z(\hat Z_t=z')/\mu(z')$, a symmetric function.
+
+In an island $i$ we measure rates in units of $1/\theta_i$. The \emph{forward} rates, to the states with $k+1$ in place of $k$, are $2$ to the left, and $2$ or $1$ to the right for the first and the second weight. At an end the forward rate is $4$. Since
+\[
+\tbinom{k-1}{l-1}=\tfrac lk\tbinom kl\qquad\text{and}\qquad\tbinom{k-1}l=\tfrac{k-l}k\tbinom kl,
+\]
+the \emph{backward} rates from $(i;k,l)$, $k\ge1$, are $\frac l{8k}$ to $(i;k-1,l-1)$ and at most $\frac{k-l}{8k}$ to $(i;k-1,l)$. Their sum is at most $\frac18$. From $o_i$ with $i<n$ the backward rate, to the bad ends of the island $i+1$, is at most $4A_{i+1}32^{k_{i+1}}/A_i=4/n^2$.
+
+\begin{lemma}\label{lem:mass}
+There is a constant $C_1$ that does not depend on $n$, with $N/\mu(o_i)\le e^{C_1k_i}$ for $1\le i\le n$.
+\end{lemma}
+\begin{proof}
+The mass of the island $i$ is at most $2\theta_iA_i32^{k_i}$. For $i\ge2$ we have $A_i32^{k_i}\le A_{i-1}\le A_1$. So $N\le2n\mu(I)\le n^22^{n+3}A_132^{k_1}$. Moreover $\mu(o_i)\ge A_i$ and $A_1/A_i=\prod_{j=2}^in^232^{k_j}$. Hence $\log(N/\mu(o_i))\le\log32\sum_{j\le i}k_j+2i\log n+Cn$. Each of the three terms is at most $Ck_i$, since $k_j=n2^j$.
+\end{proof}
+
+\begin{lemma}\label{lem:fast}
+For the first weight there is a constant $C_2$ that does not depend on $n$, with $\hat p_t(z,z)\le C_2/N$ for all states $z$ and all $t\ge C_2t_*$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1.} For $1\le j\le n$ let $G_j$ be the union of the islands $i\ge j$, let $G_{n+1}=\emptyset$, and let $\hat p^{G_j}$ be the kernel of the walk killed when it leaves $G_j$. We claim
+\begin{equation}\label{eq:Gj}
+\hat p^{G_j}_t(z,z)\le e^{-k_jt/t_*}/\mu(z) .
+\end{equation}
+Let $d(z)$ be the number of forward steps from $o_n$ to $z$, that is, $d(i;k,l)=k+\sum_{i'>i}(k_{i'}+1)$, and let $h=2^{-d}$ on $G_j$ and $h=0$ elsewhere. In an island $i\ge j$ a forward jump changes $h$ to at most $h/2$, at the total rate $4$, and a backward jump changes it to $2h$, at a rate at most $1$. So the generator $\mathcal L$ satisfies $\mathcal Lh\le(-2+1)h/\theta_i=-(k_i/t_*)h\le-(k_j/t_*)h$ on $G_j$. Pairing this with the positive eigenfunction of the killed walk for its lowest eigenvalue $\lambda$, we see that $\lambda\ge k_j/t_*$. This gives \eqref{eq:Gj}.
+
+\emph{Step 2.} There is an absolute constant $c_0>0$ such that for $2\le i\le n$ and for $z\in G_{i+1}\cup\{o_i\}$
+\begin{equation}\label{eq:bad}
+\PP_z(\hat Z\text{ hits }o_{i-1}\text{ before }\omega)\le2e^{-c_0k_i} .
+\end{equation}
+Let $\sigma=\frac1{10}$ and $\eta=\frac{11}{20}\sigma$. Then
+\[
+2e^{\sigma-\eta}+2e^{-\eta}-4+\tfrac18(e^\eta-1)<0,
+\]
+because the left side is about $-0.0079$. Put $c_0=(\frac7{12}-\frac{11}{20})\sigma=\frac\sigma{30}$ and $K=2e^{-c_0k_i}$. Let $\phi=Ke^{\sigma l-\eta k}$ at $(i;k,l)$, $\phi=K$ on $G_{i+1}$, $\phi(o_{i-1})=1$ and $\phi(\omega)=0$. At a state of the island $i$ that is not an end, $\theta_i\mathcal L\phi/\phi$ is at most the left side above, since a backward jump multiplies $\phi$ by $e^{\eta-\sigma}$ or $e^\eta$. At $o_i$ a backward jump does not change $\phi$. At a bad end $\phi\ge Ke^{c_0k_i}=2$, so $\theta_i\mathcal L\phi\le4(1-\phi)+\frac18(e^\eta-1)\phi\le(-2+\frac14)\phi<0$. At a good end $\theta_i\mathcal L\phi\le-4\phi+\frac14\phi<0$. On $G_{i+1}$ we have $\mathcal L\phi\le0$. So $\phi(\hat Z)$ is a supermartingale up to the hitting time of $\{o_{i-1},\omega\}$, and this proves \eqref{eq:bad}.
+
+\emph{Step 3.} Decompose at the hitting time $T_\omega$. Since $\hat p_s(\omega,\omega)\le1/\mu(\omega)\le2/N$ for all $s$, the strong Markov property and the symmetry give $\hat p_s(\omega,z)=\hat p_s(z,\omega)\le2/N$, and then
+\[
+\hat p_t(z,z)\le\hat p^{\,I}_t(z,z)+2/N,
+\]
+where $\hat p^{\,I}$ is the kernel of the walk killed at $\omega$. For $z=\omega$ nothing is left to show. Fix an integer $r\ge1$ with $2^{-r}C_1\le2c_0$, and let $z$ be in the island $i$.
+
+Suppose first that $j=i-r\ge2$. The walk can leave $G_j$ only to $\omega$ or to $o_{j-1}$. Let $\varrho$ be the probability from $z$ to hit $o_{j-1}$ before $\omega$. As before, $\hat p^{\,I}_s(o_{j-1},z)=\hat p^{\,I}_s(z,o_{j-1})\le\varrho/\mu(o_{j-1})$, and so $\hat p^{\,I}_t(z,z)\le\hat p^{G_j}_t(z,z)+\varrho^2/\mu(o_{j-1})$. To hit $o_{j-1}$ the walk has to hit $o_{i-2}$ first. Every state of the island $i$ belongs to $G_i$, so \eqref{eq:bad} with $i-1$ in place of $i$ gives $\varrho\le2e^{-c_0k_{i-1}}$ for every such $z$. Now we use Lemma \ref{lem:mass}, first with $k_{j-1}=2^{-r}k_{i-1}$, and then together with \eqref{eq:Gj}, $\mu(z)\ge\mu(o_i)$ and $k_j=2^{-r}k_i$. This gives
+\[
+\frac{\varrho^2}{\mu(o_{j-1})}\le\frac4N\,e^{(2^{-r}C_1-2c_0)k_{i-1}}\le\frac4N,\qquad
+\hat p_t^{G_j}(z,z)\le\frac1N\,e^{C_1k_i-2^{-r}k_it/t_*}\le\frac1N\quad\text{for }t\ge2^rC_1t_* .
+\]
+
+If $i-r\le1$, then $k_1\ge2^{-r}k_i$, and $\hat p^{\,I}_t(z,z)=\hat p_t^{G_1}(z,z)\le1/N$ for the same $t$. So the lemma holds with $C_2=\max(7,2^rC_1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:slow}
+For the second weight $\PP_{o_n}\bigl(T_\omega>(n-1)t_*/10\bigr)\to1$ as $n\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $2\le i\le n$. We estimate the probability that the walk from $o_i$ does not go directly to $o_{i-1}$, or does it too fast.
+
+\emph{Good ends.} Let $\sigma=\frac1{10}$ and $\eta=\frac35\sigma$. Then
+\[
+2e^{\eta-\sigma}+e^\eta-3+\tfrac18(e^{\sigma-\eta}-1)<0,
+\]
+because the left side is about $-0.0115$. Put $c=(\frac35-\frac7{12})\sigma=\frac\sigma{60}$, and let $\psi=2e^{-ck_i}e^{-\sigma l+\eta k}$ at $(i;k,l)$. A backward jump multiplies $\psi$ by $e^{\sigma-\eta}$ or by $e^{-\eta}<1$. At a good end $\psi\ge2$. As in the last proof, $\psi(\hat Z)$ is a supermartingale until the walk leaves the island $i$, if we put $\psi=1$ at the target of the good ends and $\psi=0$ at $o_{i-1}$ and on the island $i+1$. So the walk leaves the island $i$ through a good end with probability at most $2e^{-ck_i}$.
+
+\emph{Steps back.} From a state with $k\ge1$ the forward rate is at least $3$ and the backward rate at most $\frac18$. So the function $24^{-k}$, with the value zero outside of the island, is superharmonic at these states. Hence the walk returns from the states with $k=1$ to $o_i$, before it leaves the island, with probability at most $\frac1{24}$, and the expected number of visits to $o_i$ before that is at most $2$. At each visit it jumps to the island $i+1$ with probability at most $\frac{4}{3n^2}$. So it enters the island $i+1$ before it leaves the island $i$ in another way with probability at most $3/n^2$.
+
+\emph{Time.} To leave the island through an end the walk needs at least $k_i+1$ jumps, and the jump rates are at most $5/\theta_i$. We count the jumps up to and including the one with which the walk leaves the island, and stop there. The number of jumps counted up to time $t_*/10$ is dominated by a Poisson variable with mean $5t_*/(10\theta_i)=k_i/2$. So the walk leaves the island through an end before time $t_*/10$ with probability at most $e^{-ck_i}$, with another $c>0$.
+
+If none of this happens for $i=n,n-1,\dots,2$, the walk from $o_n$ visits $o_{n-1},\dots,o_1$ one after the other before it hits $\omega$, and this takes at least $(n-1)t_*/10$. The sum of the exceptional probabilities is at most $\sum_{i=2}^n(3n^{-2}+3e^{-ck_i})\to0$.
+\end{proof}
+
+\subsection{Proof of Proposition \ref{prop:graphs}}
+Let $\Pi $ be the product of all masses $\mu(z)$. The graph $\Gamma_n$ has $\mu(z)$ vertices for each state $z$, so $N_n=N$. If $e$ edges of one kind, left, right or at an end, join two states $z$ and $z'$, we join each vertex of $z$ to each vertex of $z'$ by $e\Pi /(\mu(z)\mu(z'))$ edges with the same two weights. This is an integer. In addition we join any two vertices of the same state by $J$ edges with both weights equal to $1$, where $J$ is a large integer.
+
+The state of the vertex at which the walk on $\Gamma_n$ is at time $s$ is a copy of $\hat Z_{\Pi s}$, because from a vertex of $z$ the total rate to the vertices of $z'$ is $\Pi $ times the rate of $\hat Z$. Let $u\ne u'$ be vertices of the same state $z$. Then $\delta_u-\delta_{u'}$ is an eigenfunction of the generator with the eigenvalue $-(r_z+J\mu(z))$, where $r_z$ is the total rate from $u$ to the other states. Hence $q_s(u,u)-q_s(u,u')=e^{-(r_z+J\mu(z))s}$. The sum of $q_s(u,u')$ over all vertices $u'$ of $z$, with $u$ included, is $\PP_z(\hat Z_{\Pi s}=z)$. Therefore
+\begin{equation}\label{eq:lump}
+q_s(u,u)=\hat p_{\Pi s}(z,z)+\bigl(1-\mu(z)^{-1}\bigr)e^{-(r_z+J\mu(z))s} .
+\end{equation}
+For $\mu(z)=1$ the last term is zero, and the formula is clear. Put $s_n=\sqrt n\,t_*/\Pi $, and choose $J$ so large that $e^{-Js}\le1/N$ for $s\ge C_2t_*/\Pi $.
+
+(a) If $n\ge(C_2i)^2$ and $s\ge s_n/i$, then $\Pi s\ge C_2t_*$. So \eqref{eq:lump} and Lemma \ref{lem:fast} give $q^{(1)}_s(u,u)\le(C_2+1)/N$.
+
+(b) Let $t=(n-1)t_*/10$. For large $n$ we have $\PP_{o_n}(\hat Z_t\in I)\ge\frac12$ for the second weight, by Lemma \ref{lem:slow}. By the Cauchy--Schwarz inequality
+\[
+\hat p_{2t}(o_n,o_n)=\sum_z\mu(z)\hat p_t(o_n,z)^2\ge\frac{\PP_{o_n}(\hat Z_t\in I)^2}{\mu(I)}\ge\frac1{4\mu(I)}=\frac{n+1}{4N} .
+\]
+For large $n$ we have $\Pi s_n=\sqrt n\,t_*\le2t$. So \eqref{eq:lump} gives $N_nq^{(2)}_{s_n}(u,u)\ge(n+1)/4$ for a vertex $u$ of the state $o_n$.
+
+(c) We have $s_n\le\sqrt n\,n2^n$ and $N_n=N\ge A_1\ge32^{k_n}=32^{n2^n}$. \qed
+
+\subsection{Killing at one vertex}
+
+\begin{lemma}\label{lem:kill}
+Let $\Gamma$ be a finite graph with $N$ vertices and weights $w$, and let $u$ be a vertex and $s>0$. For a vertex $v_*$ let $q^\dagger$ be the transition function of the walk that is also killed at rate one while it is at $v_*$. Then $q^\dagger\le q$, and one can choose $v_*$ with $q^\dagger_s(u,u)\ge(1-\frac sN)q_s(u,u)$.
+\end{lemma}
+\begin{proof}
+Let $\ell(v)$ be the time spent at $v$ up to time $s$. Then $q^\dagger_s(u,u)=\EE_u[e^{-\ell(v_*)};Z_s=u]\ge q_s(u,u)-\EE_u[\ell(v_*);Z_s=u]$. The sum of the last terms over all $v_*$ is $s\,q_s(u,u)$.
+\end{proof}
+
+\section{Slow walks on surfaces}\label{sec:slow}
+
+\subsection{Building blocks}
+Fix closed hyperbolic surfaces $\Sigma_m$ with area $a_m\to\infty$, injectivity radius tending to infinity and first eigenvalue $\lambda_1(\Sigma_m)\ge c_*>0$. The principal congruence covers of prime level $p\to\infty$ of a closed arithmetic surface, for example of one that comes from an indefinite quaternion division algebra over $\mathbb Q$, have these properties. The lower bound for the first eigenvalue is due to Sarnak and Xue \cite{SX}, see also Kelmer and Silberman \cite[Corollary 0.1]{KeSi}. The injectivity radius tends to infinity, because the covers are normal, the base has only finitely many closed geodesics up to a given length, and a nontrivial element of its fundamental group lies in only finitely many of these congruence subgroups. Let $W$ be the hyperbolic plane without a small disc, with the metric changed in a bounded neighborhood of the boundary, in a rotationally symmetric way, so that it is a product near the boundary circle, which has length $2\pi$. For $\ell>0$ let $W_\ell$ be the union of two copies of $W$ and a cylinder $S^1\times[0,\ell]$ between them. By the symmetry it does not depend on the angles at which we glue. Fix a smooth function $\chi$ on $W_\ell$ that is equal to $1$ on the first copy of $W$ and to $0$ on the second copy, each time outside of a compact set. Let $\mathcal H$ be the closure of $C_c^\infty(W_\ell)$ in the Sobolev space $H^1(W_\ell)$, and let
+\[
+\kappa(\ell)=\min\Bigl\{\int_{W_\ell}|\nabla u|^2:\ u\in\chi+\mathcal H\Bigr\} .
+\]
+By the inequality of Lemma \ref{lem:poin} for hyperbolic ends, $\int v^2\le C\int|\nabla v|^2$ for $v\in\mathcal H$. So the minimum is attained by a unique function $h_\ell$. It is harmonic, and $h_\ell-\chi\in L^2$. By truncation $0\le h_\ell\le1$. No constant lies in $\chi+\mathcal H$, since the ends have infinite area, and so $\kappa(\ell)>0$. By the density of $C_c^\infty(W_\ell)$ there are functions with energy close to $\kappa(\ell)$ that are equal to $1$ or $0$ outside of compact sets of the two copies. A small change of $\ell$ changes the metric of the cylinder by a factor close to one, so $\kappa(\ell)$ depends continuously on $\ell$. Moreover $\kappa(\ell)\le2\pi/\ell\to0$ by a linear function on the cylinder. So we can fix $\ell_1<\ell_2$ with $\kappa(\ell_1)=2\kappa(\ell_2)$, and we put $\kappa=\kappa(\ell_2)$. A tube of length $\ell_1$ stands for an edge of weight $2$, and a tube of length $\ell_2$ for an edge of weight $1$.
+
+\textbf{The surface $X_m$.} Let $\Gamma$ be a finite connected graph, possibly with several edges between two vertices, with weights $w_e\in\{1,2\}$ and with two marked vertices $v_\circ$ and $v_*$, which may coincide. Let $R$ be a compact connected surface with one boundary circle, with a product metric near it. For each vertex $v$ take a copy $\Sigma^v$ of $\Sigma_m$. Choose points in it, one for each edge at $v$, one more if $v=v_\circ$, and one more if $v=v_*$, with distances tending to infinity as $m\to\infty$. Near each of them replace a disc by a hole as in $W$. Connect the holes that belong to an edge by a tube of length $\ell_1$ or $\ell_2$ according to the weight. Connect the extra hole at $v_\circ$ by a tube of length $\ell_2$ to $R$, and the extra hole at $v_*$ by a tube of length $\ell_2$ to a copy of $W$. The result is a complete surface $X_m$ with one hyperbolic end. Let $q^\dagger$ be the transition function of the walk on $\Gamma$ that is killed at rate one at $v_*$.
+
+\begin{proposition}\label{prop:limit}
+Let $\Gamma,w,v_\circ,v_*,R$ and $0<\sigma_0<\sigma_1$ be fixed. Then, as $m\to\infty$,
+\[
+a_m\sup_{x\in X_m}p_{X_m}\bigl(a_m\sigma/\kappa,x,x\bigr)\ \longrightarrow\ \max_{u}q^\dagger_\sigma(u,u)
+\]
+uniformly for $\sigma\in[\sigma_0,\sigma_1]$, where $u$ runs over the vertices of $\Gamma$, $a_m$ is the area of $\Sigma_m$ and $\kappa=\kappa(\ell_2)$. If $x_m\in\Sigma^u$ are points whose distance to the holes tends to infinity, then $a_mp_{X_m}(a_m\sigma/\kappa,x_m,x_m)\to q^\dagger_\sigma(u,u)$.
+\end{proposition}
+\begin{proof}
+Let $N$ be the number of vertices. We write $\cE^\dagger(\alpha,\beta)=\sum_ew_e(\alpha_u-\alpha_v)(\beta_u-\beta_v)+\alpha_{v_*}\beta_{v_*}$ for $\alpha,\beta\in\R^V$, where $V$ is the set of vertices, $u$ and $v$ are the ends of the edge $e$ and the sum is over all edges. This is the Dirichlet form of $q^\dagger$.
+
+\emph{Step 1. At most $N$ small eigenvalues.} Cut $X_m$ along the middle circles of the tubes that belong to edges and of the tube at $v_*$. This gives parts $Y_v$, $v\in V$, where $R$ belongs to $Y_{v_\circ}$, and a part $Y_*$ that contains the end $W$. There is $c_1>0$, which may depend on $R$ and $\Gamma$ but not on $m$, with
+\begin{equation}\label{eq:gap}
+\int_{Y_v}(f-\bar f_v)^2\le c_1^{-1}\int_{Y_v}|\nabla f|^2,\qquad \int_{Y_*}f^2\le c_1^{-1}\int_{Y_*}|\nabla f|^2
+\end{equation}
+for $f\in C_c^\infty(X_m)$, where $\bar f_v$ is the mean over $Y_v$. For the first inequality, extend $f$ from $\Sigma^v$ with holes to $\Sigma_m$ with a bounded increase of the energy, which is a local operation, and use $\lambda_1(\Sigma_m)\ge c_*$ and the mean of the extension over $\Sigma_m$. The half tubes and $R$ are fixed compact connected surfaces, and $f$ minus this mean is controlled on them by its trace on their boundary circles and by the Dirichlet integral of $f$, as in the proof of Lemma \ref{lem:poin}. Finally the mean over $Y_v$ minimizes the left side among all constants. The second inequality is the one for hyperbolic ends. So the Dirichlet integral is at least $c_1\|f\|^2$ on the space of $f$ with $\bar f_v=0$ for all $v$, which has codimension $N$. Hence the spectrum of $-\Delta$ on $X_m$ below $c_1$ consists of at most $N$ eigenvalues.
+
+\emph{Step 2. Test functions.} For $\alpha\in\R^V$ let $J\alpha$ be equal to $\alpha_v$ on $Y_v$ far from the holes, and on $R$ and its tube if $v=v_\circ$. Near the tube of an edge $uv$ let it be $\alpha_v+(\alpha_u-\alpha_v)h_\ell$ with the values of $h_\ell$ on $W_\ell$, where the first copy of $W$ is on the side of $u$. Near the tube at $v_*$ let it be $\alpha_{v_*}h_{\ell_2}$, where the second copy of $W$ is the end. Here $h_\ell$ is replaced by functions that are equal to $1$ or $0$ outside of large compact sets of area $o(a_m)$, and whose energy tends to $\kappa(\ell)$ as $m\to\infty$. Since $h_\ell$ is the minimizer, the energy of their difference from $h_\ell$ tends to zero. So
+\[
+\|J\alpha\|^2=(1+o(1))a_m|\alpha|^2,\qquad \int|\nabla J\alpha|^2=\kappa\,\cE^\dagger(\alpha,\alpha)+o(|\alpha|^2).
+\]
+By the min-max principle there are, for large $m$, exactly $N$ eigenvalues $\lambda_1\le\dots\le\lambda_N$ below $c_1$, and $a_m\lambda_j\le C$. Let $\phi_1,\dots,\phi_N$ be orthonormal eigenfunctions, and put $\psi_j=\sqrt{a_m}\,\phi_j$. Then $\int|\nabla\psi_j|^2=a_m\lambda_j\le C$.
+
+\emph{Step 3. Limits of the eigenfunctions.} Let $\beta_j(v)$ be the mean of $\psi_j$ over $Y_v$. By \eqref{eq:gap}
+\begin{equation}\label{eq:L2}
+\sum_v\int_{Y_v}(\psi_j-\beta_j(v))^2+\int_{Y_*}\psi_j^2\le C .
+\end{equation}
+Since $\int\psi_i\psi_j=a_m\delta_{ij}$ and the area of $Y_v$ is $a_m+O(1)$, we get $\beta_i\cdot\beta_j\to\delta_{ij}$. It is enough to prove the claim for a subsequence of any given sequence of $m$. So we may assume that $\beta_j\to b_j$ and $a_m\lambda_j\to\kappa\nu_j$, where $b_1,\dots,b_N$ is an orthonormal basis of $\R^V$. Now let $x_m\in X_m$. After passing to a subsequence, the pointed surfaces $(X_m,x_m)$ converge smoothly on compact sets to one of the following pointed surfaces. The function $\psi_j$ solves $\Delta\psi_j=-\lambda_j\psi_j$ with $\lambda_j\to0$ and is locally bounded in $L^2$, so it converges with its derivatives to a harmonic function $\psi$. By \eqref{eq:L2} the difference of $\psi$ and the constant that belongs to each part is in $L^2$.
+\begin{itemize}[leftmargin=1.5em]
+\item The limit is $\HH$, inside of some $\Sigma^v$ or in the end. Then $\psi=b_j(v)$, respectively $\psi=0$, since there is no nonzero harmonic function in $L^2(\HH)$.
+\item The limit is $W_\ell$ for the tube of an edge $uv$. Then $\psi=b_j(v)+(b_j(u)-b_j(v))h_\ell$, since the difference is harmonic and in $L^2$ on a complete surface of infinite area, and so it vanishes. For the tube at $v_*$ we get $\psi=b_j(v_*)h_{\ell_2}$.
+\item The limit is the union of $R$, a tube and $W$. Then $\psi=b_j(v_\circ)$ for the same reason.
+\end{itemize}
+Next we show that $b_j$ is an eigenvector. For $\alpha\in\R^V$ we have $\int\nabla\psi_j\cdot\nabla J\alpha=\lambda_j\int\psi_jJ\alpha$. The right side tends to $\kappa\nu_j\,b_j\cdot\alpha$. In the left side $\nabla J\alpha$ is, up to a small error in $L^2$, supported within a fixed distance from the tubes. There $\psi_j$ converges to the functions above. So the left side tends to $\kappa\,\cE^\dagger(b_j,\alpha)$. Hence $b_j$ is an eigenvector for the form $\cE^\dagger$ with eigenvalue $\nu_j$.
+
+\emph{Step 4. The heat kernel.} For $\tau=a_m\sigma/\kappa$ the spectral theorem gives
+\[
+a_mp_{X_m}(\tau,x,x)=\sum_{j=1}^Ne^{-\lambda_j\tau}\psi_j(x)^2+a_mr(\tau,x),\qquad 0\le r(\tau,x)\le e^{-c_1(\tau-1)}p_{X_m}(1,x,x)\le Ce^{-c_1\tau}.
+\]
+The last term tends to zero uniformly, since $\tau\ge a_m\sigma_0/\kappa$. Now let $x_m\in X_m$ and $\sigma_m\in[\sigma_0,\sigma_1]$ be arbitrary. After passing to a subsequence we have $\sigma_m\to\sigma$, and by Step 3 $\psi_j(x_m)\to b_j\cdot\xi$ for all $j$, with a vector $\xi$ that does not depend on $j$. It is $\delta_v$ or $0$, or $\vartheta\delta_u+(1-\vartheta)\delta_v$ for the tube of an edge $uv$, or $\vartheta\delta_{v_*}$ for the tube at $v_*$. Here $\vartheta\in[0,1]$ is the value of $h_\ell$ at the limit of the points $x_m$ in $W_\ell$. So with $x=x_m$ and $\tau=a_m\sigma_m/\kappa$ the sum tends to
+\[
+\sum_{j=1}^Ne^{-\nu_j\sigma}(b_j\cdot\xi)^2=\langle\xi,q_\sigma^\dagger\xi\rangle\le\max_uq^\dagger_\sigma(u,u) .
+\]
+The inequality holds because the quadratic form is nonnegative and convex. If $x_m\in\Sigma^u$ and the distance of $x_m$ to the holes tends to infinity, then $\xi=\delta_u$, and the limit is $q^\dagger_\sigma(u,u)$. This proves the last statement, and it shows that the maximum is attained in the limit. Every sequence has such a subsequence, and $\max_uq^\dagger_\sigma(u,u)$ is continuous in $\sigma$. So the convergence is uniform for $\sigma\in[\sigma_0,\sigma_1]$.
+\end{proof}
+
+\begin{remark}\label{rem:empty}
+In the application $R$ contains all earlier steps of the construction. The proposition says that at the times $a_m\sigma/\kappa$ the heat kernel on $R$ is asymptotically not larger than on the vertex surfaces. The reason is the order of the choices. The constant $c_1$ in \eqref{eq:gap} depends on $R$ but not on $m$. By Step 4 the density of a path that starts in $R$ is at most of order $1/a_m$ after a time of order $c_1^{-1}\log a_m$, and this is much smaller than $a_m$.
+\end{remark}
+
+\section{Proof of Theorem \ref{thm:sup}}\label{sec:join}
+
+\textbf{Construction.} We define compact surfaces $U_0\subset U_1\subset U_2\subset\dots$, each with one boundary circle and with two metrics $g_1,g_2$. Let $U_0$ be a disc with a product metric near the boundary, the same for $g_1$ and $g_2$. Suppose that $U_{i-1}$ is given with both metrics. Choose $n_i$ by Proposition \ref{prop:graphs}, so large that with $\Gamma=\Gamma_{n_i}$, $N=N_{n_i}$ and $s=s_{n_i}$
+\begin{equation}\label{eq:choice}
+\max_uq^{(1)}_{s/i}(u,u)\le\frac{C_0}{N},\qquad \max_uq^{(2)}_{s}(u,u)\ge\frac{16C_0i}{N},\qquad \frac sN\le\frac12 .
+\end{equation}
+Let $u_i$ be a vertex at which the second maximum is attained. By Lemma \ref{lem:kill}, applied to $w^{(2)}$, there is a vertex $v_*$ such that the killed walk satisfies $q^{(2),\dagger}_s(u_i,u_i)\ge8C_0i/N$. With the same $v_*$ we have $q^{(1),\dagger}_{s/i}(u,u)\le C_0/N$ for all $u$. Let $v_\circ$ be any vertex. Take the surface $X_m$ of Section \ref{sec:slow} for $\Gamma$, $v_\circ$, $v_*$ and $R=U_{i-1}$, once with $(w^{(1)},g_1)$ and once with $(w^{(2)},g_2)$, and with the same $m=m_i$ and the same holes. Let $U_i$ be $X_m$ without the end $W$ and the tube at $v_*$. The tubes of length $\ell_1$ and $\ell_2$ are identified by a fixed diffeomorphism that is isometric near the boundary. So the two metrics on $U_i$ are bounded by fixed multiples of each other. Let $U_i^\infty=X_{m_i}$ be $U_i$ with the tube of length $\ell_2$ and the end $W$. The surface $U_{i+1}$ contains $U_i$, connected by a tube of length $\ell_2$ to the copy $\Sigma^{v_\circ}$ of the next step. This tube belongs to $U_{i+1}$. Let $M$ be the union of all $U_i$. Both metrics on $M$ are complete, with bounded curvature and positive injectivity radius, and each is bounded by a constant times the other.
+
+\textbf{Choice of $m_i$.} Put $t_i=a_{m_i}s_{n_i}/\kappa$. By Proposition \ref{prop:limit}, whose last statement we use at the vertex $u_i$, we have for all large $m_i$
+\begin{equation}\label{eq:Ui}
+\sup_xp_{1}^{U_i^\infty}(t_i/i,x,x)\le\frac{2C_0}{a_{m_i}N_{n_i}},\qquad p_{2}^{U_i^\infty}(t_i,x_i,x_i)\ge\frac{7C_0i}{a_{m_i}N_{n_i}}\quad\text{for some }x_i\in\Sigma^{u_i} ,
+\end{equation}
+and also $t_i\ge i$ and
+\begin{equation}\label{eq:exp}
+C e^{-ct_i/i}\le\frac{C_0}{a_{m_i}N_{n_i}} ,
+\end{equation}
+where $c,C$ are such that $p(t,x,x)\le Ce^{-ct}$ for $t\ge1$ on $\HH$, $W_{\ell_1}$ and $W_{\ell_2}$. Such constants exist because the spectrum of these surfaces has a positive lower bound.
+
+\textbf{Localization.} Let $\varepsilon>0$ and $T\ge1$. There is a radius $\rho=\rho(\varepsilon,T)$ such that $|p(t,x,x)-p'(t,x',x')|\le\varepsilon$ for $1\le t\le T$ whenever the balls of radius $\rho$ around $x$ and $x'$ in two of our surfaces are isometric. To see this, let $p^B$ be the Dirichlet kernel of the ball $B$ of radius $\rho$ around $x$. Then
+\[
+0\le p(t,x,x)-p^B(t,x,x)=\int\bigl(p(\tfrac t2,x,y)^2-p^B(\tfrac t2,x,y)^2\bigr)\,dy\le C\,\PP_x\bigl(X\text{ leaves }B\text{ before time }\tfrac t2\bigr) .
+\]
+The last probability tends to zero as $\rho\to\infty$, uniformly for $t\le T$ and for surfaces with a common lower curvature bound.
+
+After the step $i$ we put $\varepsilon_i=C_0/(a_{m_i}N_{n_i})$ and $\rho_i=\rho(\varepsilon_i,t_i)$. Let $r_0$ be a bound for the diameter of the neighborhoods of the holes in which the metric is changed. In the step $j$ we first choose the graph $\Gamma_{n_j}$. Then we choose $m_j$ so large that \eqref{eq:Ui}, \eqref{eq:exp} and $t_j\ge j$ hold for $j$ in place of $i$, and that the injectivity radius of $\Sigma_{m_j}$ and all distances between the holes in $\Sigma_{m_j}$ exceed
+\begin{equation}\label{eq:sep}
+10\bigl(1+\ell_2+r_0+\max_{h<j}\rho_h\bigr) .
+\end{equation}
+For $j=1$ the maximum is zero. This number depends only on the earlier steps. The number of holes is fixed together with the graph, so the condition holds for all large $m_j$.
+
+Let $i\ge1$. By the condition with \eqref{eq:sep} for all $j>i$, a ball of radius $\rho_i$ in $M$ meets at most one of the tubes that were added after the step $i$. Here we count the changed neighborhoods of its two holes as parts of a tube. If it is the tube that begins at $U_i$, then behind this tube the ball sees only a part of $W$, and it is isometric to a ball in $U_i^\infty$. If it is another tube, then the ball sees only parts of $W$ on both sides, and it is isometric to a ball in $W_{\ell_1}$ or $W_{\ell_2}$. If the ball meets none of these tubes, it is isometric to a ball in $U_i^\infty$ or $\HH$. This holds for both metrics. Conversely, for $x\in U_i$ the balls of radius $\rho_i$ around $x$ in $M$ and in $U_i^\infty$ are isometric. In particular this holds for the point $x_i$ in \eqref{eq:Ui}, and it gives the lower bound for $\Phi_2(t_i)$ below. We apply the localization with $\varepsilon=\varepsilon_i$ and $T=t_i$ at the times $t_i/i\ge1$ and $t_i$.
+
+\textbf{Conclusion.} For every $i$ we get from \eqref{eq:Ui}, \eqref{eq:exp} and the localization
+\[
+\Phi_1(t_i/i)\le\frac{2C_0+C_0}{a_{m_i}N_{n_i}}=\frac{3C_0}{a_{m_i}N_{n_i}},\qquad
+\Phi_2(t_i)\ge\frac{7C_0i-C_0}{a_{m_i}N_{n_i}}\ge\frac{6C_0i}{a_{m_i}N_{n_i}}\ge i\,\Phi_1(t_i/i).
+\]
+This proves Theorem \ref{thm:sup}. \qed
+
+\section{A tree with two weights}\label{sec:tree}
+
+In this section $p^a$ and $p^b$ are the transition functions of the continuous time walks that cross each edge at the rate of its weight, as in Section \ref{sec:graphs}, but now on one infinite tree $G$ with two bounded weights $a$ and $b$ on its edges.
+
+\begin{proposition}\label{prop:tree}
+Let $\varepsilon>0$. There are a tree $G$ of degree at most $5$, two weights $a$ and $b$ on its edges with values in $\{1,1+\varepsilon\}$, a vertex $o$, numbers $\varrho>1$, $c>0$ and $L_i\to\infty$ with
+\[
+p^a_s(o,o)\ \ge\ cL_i^{-6}\varrho^{L_i}\,p^b_t(o,o)\qquad\text{for all } 1\le s\le L_i^4\text{ and } t\ge L_i^3 .
+\]
+\end{proposition}
+\begin{proof}
+Let $\mathbb T$ be the Cayley tree of the free group on $x,y$ with $o$ the neutral element. In case $a$ the $x$-edges have weight $1+\varepsilon$ and the $y$-edges weight $1$. In case $b$ it is the other way round. Let $L_i$ be odd numbers with $L_1$ large and $|L_{i+1}-L_i^4|\le1$, and let $l_i=L_i^2$. Let $A_i$ be the set of the words of length $L_i$ in the letters $x$ and $y$, without inverses, with more letters $x$ than $y$. At each vertex of $A_i$ attach a path with $l_i$ vertices and weights $1$, and call the resulting tree $G$. This does not change the probability to hit a given vertex of $\mathbb T$ from another one.
+
+In case $a$ let $\alpha$ and $\beta$ be the probabilities to cross a given $x$-edge, respectively $y$-edge, at some time, from one end to the other. Then $\PP_o(T_v<\infty)=\alpha^{k}\beta^{l}$ for a word $v$ with $k$ letters $x$ and $l$ letters $y$. The first step of the walk gives
+\[
+4+2\varepsilon=(1+\varepsilon)(\alpha^{-1}+\alpha)+2\beta=(\beta^{-1}+\beta)+2(1+\varepsilon)\alpha .
+\]
+Hence $(1+\varepsilon)(\alpha^{-1}-\alpha)=\beta^{-1}-\beta$ and $\alpha>\beta$. In case $b$ the two numbers are exchanged. So
+\[
+\sum_{v\in A_i}\PP^a_o(T_v<\infty)^2\ge\tfrac12(\alpha^2+\beta^2)^{L_i},\qquad
+\sum_{v\in A_i}\PP^b_o(T_v<\infty)^2\le(2\alpha\beta)^{L_i},
+\]
+because $\beta^{2k}\alpha^{2(L-k)}\le(\alpha\beta)^{L}$ for $k>L/2$. Put $\varrho=(\alpha^2+\beta^2)/(2\alpha\beta)>1$. We also have $2\alpha\beta<1$. Indeed, let $e$ be the probability that the walk from $o$ finally stays behind a given $x$-edge at $o$. Then $e=\alpha(1-\alpha(1-e))$, so $e=\alpha/(1+\alpha)$, and for a $y$-edge we get $\beta/(1+\beta)$. The four probabilities at $o$ add up to one, so $\frac{\alpha}{1+\alpha}+\frac{\beta}{1+\beta}=\frac12$, and this implies $\alpha\beta\le\frac19$.
+
+\emph{Upper bound in case $b$.} Let $\tau$ be the hitting time of the union of all $A_j$ with $j\ge i$. The walk without the paths attached to these sets satisfies $\|f\|^2\le Cl_{i-1}^2\cE(f,f)$, by the spectral gap of $\mathbb T$ and the inequality $f(k)^2\le2f(0)^2+2k\cE_I(f,f)$ on an attached path $I$. So $\PP_o(X_t=o,\tau>t)\le e^{-ct/l_{i-1}^2}\le e^{-cL_i^2}$ for $t\ge L_i^3$. Moreover $p_s(v,o)=p_s(o,v)\le\PP_o(T_v<\infty)$, and therefore
+\[
+\PP_o(X_t=o,\tau\le t)\le\sum_{j\ge i}\sum_{v\in A_j}\PP_o(T_v<\infty)\sup_sp_s(v,o)\le\sum_{j\ge i}(2\alpha\beta)^{L_j}\le C(2\alpha\beta)^{L_i}.
+\]
+Together $p^b_t(o,o)\le C(2\alpha\beta)^{L_i}$ for $t\ge L_i^3$ and large $i$.
+
+\emph{Lower bound in case $a$.} Let $s=l_i^2=L_i^4$, and for $v\in A_i$ let $I_v$ be the attached path. By symmetry and the Cauchy--Schwarz inequality
+\[
+p^a_{2s}(o,o)=\sum_zp^a_s(o,z)^2\ge\frac1{l_i}\sum_{v\in A_i}\PP_o(X_s\in I_v)^2 .
+\]
+From $v$ the walk is in $I_v$ at a given time $r\in[s/2,s]$ with probability at least $c/l_i$. To see this, number the vertices of $I_v$ by $1,\dots,l_i$, beginning next to $v$. The walk steps from $v$ to the vertex $1$ within a unit of time with probability at least $c$. The function $\sin\frac{\pi j}{2l_i+1}$ is an eigenfunction for the walk on $I_v$ killed at $v$, with the eigenvalue $-\lambda$ and $0<\lambda\le Cl_i^{-2}$. It is at most one, and at $j=1$ it is at least $c/l_i$. So the walk from the vertex $1$ does not hit $v$ up to time $s$ with probability at least $e^{-\lambda s}c/l_i\ge c'/l_i$.
+
+It remains to see that the walk hits $v$ before time $s/2$ with probability at least $c\,\PP_o(T_v<\infty)$. Let $B$ be the set of the vertices of $\mathbb T$ at distance $L_i$ from $o$, and let $h'(v)$ be the probability to hit $v$ before $B\setminus\{v\}$. Let $o=v_0,v_1,\dots,v_{L_i}=v$ be the vertices on the way to $v$. If the walk from $v_k$ hits $B\setminus\{v\}$ before $v_{k+1}$, it has to come back to $v_k$ before it can hit $v_{k+1}$, and it comes back with probability at most $\alpha^{L_i-k}$. So it hits $v_{k+1}$ before $B\setminus\{v\}$ with probability at least $(1-\alpha^{L_i-k})\,\PP_{v_k}(T_{v_{k+1}}<\infty)$. By the strong Markov property
+\[
+h'(v)\ \ge\ \PP_o(T_v<\infty)\prod_{r=1}^\infty(1-\alpha^r)\ =\ c\,\PP_o(T_v<\infty),\qquad c>0 .
+\]
+Until it hits $B$ the walk moves on a set of at most $e^{CL_i}$ vertices and does not use any path attached to $A_j$ with $j\ge i$. By the spectral gap above, the probability that it does not hit $B$ before time $s/2$ is at most $e^{CL_i-cL_i^3}$. This is much smaller than $h'(v)\ge e^{-CL_i}$. So $\PP_o(X_s\in I_v)\ge(c/l_i)\PP_o(T_v<\infty)$, and
+\[
+p^a_{2s}(o,o)\ge cl_i^{-3}(\alpha^2+\beta^2)^{L_i}=cL_i^{-6}(\alpha^2+\beta^2)^{L_i} .
+\]
+The return probability is nonincreasing in time, so this bound holds at all times up to $2s$. We proved the proposition for all large $i$. We drop the first few $L_i$ from the list, and then it holds for all $i$.
+\end{proof}
+
+If one replaces in $G$ each $y$-edge of $\mathbb T$ in case $a$, and each $x$-edge in case $b$, by a path of length two, one gets two trees with all weights equal to one. They are quasi-isometric to each other. A path of two edges has the conductance $\frac12$, so the hitting probabilities between vertices of $\mathbb T$ are those of the weighted example with $\varepsilon=1$. The spectral gap of $\mathbb T$ persists under this subdivision, and the same proof applies, if distances from $o$ are still measured in $\mathbb T$.
+
+Proposition \ref{prop:tree} is about the walk in continuous time. We compare it with the simple random walk.
+
+\begin{lemma}\label{lem:tc}
+Let $Z$ and $\check Z$ be symmetrizable Markov chains in continuous time with bounded rates on a finite or countable set, such that $Z_s=\check Z_{B(s)}$ for a random increasing and absolutely continuous time change $B$ with $B(0)=0$ and $c\le B'\le C$. Then for each state $u$ and $s>0$ we have $\PP_u(Z_s=u)\le C'\,\PP_u(\check Z_{c'\!s}=u)$, where $c',C'>0$ depend only on $c,C$.
+\end{lemma}
+\begin{proof}
+Both return probabilities are nonincreasing in time. So
+\[
+\PP_u(Z_s=u)\le\frac2s\EE_u\int_{s/2}^s\one\{Z_r=u\}dr\le\frac{2}{cs}\EE_u\int_{cs/2}^{Cs}\one\{\check Z_r=u\}dr\le\frac{2C}{c}\PP_u(\check Z_{cs/2}=u). \qedhere
+\]
+\end{proof}
+In \cite{SC} the decay for a graph is defined by the simple random walk at even times. The conclusion is the same for it on the two trees with weights one. Let $P$ be its transition matrix and $H_r=e^{-r(I-P)}$. By Lemma \ref{lem:tc} the return probabilities of $H$ and of the walk that crosses each edge of the same tree at rate one are comparable up to constant factors in size and time. The trees are bipartite, so the spectral measure of $P$ at $o$ is symmetric. From $\xi^{2n}\le e^{-2n(1-|\xi|)}$ for $|\xi|\le1$ we get $P^{2n}(o,o)\le2H_{2n}(o,o)$. From $e^{-4n(1-\xi)}\le\xi^{2n}+e^{-cn}$ for $|\xi|\le1$ we get $P^{2n}(o,o)\ge H_{4n}(o,o)-e^{-cn}$. Now let $n$ be the integer part of $c_1L_i^4$ with a small constant $c_1>0$. Then the lower bound in the proof of Proposition \ref{prop:tree} applies to $H_{4n}$ on the first tree, and $e^{-cn}$ is negligible compared with it. For every fixed $c_2>0$ and all large $i$ the upper bound in that proof applies to $H_{2n'}$ on the second tree for all $n'\ge c_2n$. So the ratio of the two return probabilities tends to infinity, even after any constant change of time.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}\small
+\bibitem{BCG} M. Barlow, T. Coulhon, A. Grigor'yan, Manifolds and graphs with slow heat kernel decay, Invent. Math. 144 (2001), 609--649.
+\bibitem{Be} I. Benjamini, Instability of the Liouville property for quasi-isometric graphs and manifolds of polynomial volume growth, J. Theoret. Probab. 4 (1991), 631--637.
+\bibitem{CF} Z.-Q. Chen, M. Fukushima, Symmetric Markov processes, time change, and boundary theory, London Mathematical Society Monographs 35, Princeton University Press, 2011.
+\bibitem{Co} T. Coulhon, Noyau de la chaleur et discr\'etisation d'une vari\'et\'e riemannienne, Israel J. Math. 80 (1992), 289--300.
+\bibitem{DP} J. Ding, Y. Peres, Sensitivity of mixing times, Electron. Commun. Probab. 18 (2013), no. 88.
+\bibitem{He} J. Hermon, On sensitivity of uniform mixing times, Ann. Inst. Henri Poincar\'e Probab. Stat. 54 (2018), no. 1, 234--248. arXiv:1607.01672v3.
+\bibitem{KeSi} D. Kelmer, L. Silberman, A uniform spectral gap for congruence covers of a hyperbolic manifold, Amer. J. Math. 135 (2013), no. 4, 1067--1085. arXiv:1010.1010v2.
+\bibitem{Ko} G. Kozma, On the precision of the spectral profile, ALEA Lat. Am. J. Probab. Math. Stat. 3 (2007), 321--329.
+\bibitem{Ly} T. Lyons, Instability of the Liouville property for quasi-isometric Riemannian manifolds and reversible Markov chains, J. Differential Geom. 26 (1987), 33--66.
+\bibitem{PSC} C. Pittet, L. Saloff-Coste, On the stability of the behavior of random walks on groups, J. Geom. Anal. 10 (2000), 713--737.
+\bibitem{SC} L. Saloff-Coste, Analysis on Riemannian co-compact covers, Surveys in Differential Geometry IX (2004), 351--384.
+\bibitem{SX} P. Sarnak, X. Xue, Bounds for multiplicities of automorphic representations, Duke Math. J. 64 (1991), 207--227.
+\end{thebibliography}
+\end{document}
